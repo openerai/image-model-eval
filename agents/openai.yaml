@@ -1,0 +1,14 @@
+interface:
+  display_name: 이미지 모델 실무 평가
+  short_description: 점수 대신 미학과 실제 관찰로 설명하는 이미지 모델 실무 평가
+  default_prompt: Use $image-model-production-eval to analyze image-model results
+    through aesthetics and practical production needs, without scores.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
