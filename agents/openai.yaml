@@ -1,8 +1,9 @@
 interface:
   display_name: 이미지 모델 실무 평가
-  short_description: 점수 대신 미학과 실제 관찰로 설명하는 이미지 모델 실무 평가
-  default_prompt: Use $image-model-production-eval to analyze image-model results
-    through aesthetics and practical production needs, without scores.
+  short_description: 실제 관찰 중심의 제작 평가와 고정 프롬프트 벤치마크 비교
+  default_prompt: Use $image-model-production-eval to compare image models through
+    observed production quality, or design a fixed benchmark with scores and adoption
+    costs when requested.
   icon_small: assets/icon.svg
   icon_large: assets/icon.svg
 policy:
