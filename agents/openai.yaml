@@ -1,9 +1,7 @@
 interface:
   display_name: 이미지 모델 실무 평가
-  short_description: 실제 관찰 중심의 제작 평가와 고정 프롬프트 벤치마크 비교
-  default_prompt: Use $image-model-production-eval to compare image models through
-    observed production quality, or design a fixed benchmark with scores and adoption
-    costs when requested.
+  short_description: "레퍼런스 기반 인물·패션 테스트와 이미지 모델 제작 평가"
+  default_prompt: "$image-model-production-eval을 사용해 인물 얼굴·전신 착장·의상 편집을 비교할 시험과 영어 프롬프트를 만들어줘."
   icon_small: assets/icon.svg
   icon_large: assets/icon.svg
 policy:
