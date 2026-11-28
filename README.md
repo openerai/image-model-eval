@@ -23,9 +23,13 @@
 
 관련 문서: [모션 핸드오프 M01–M13](references/motion-handoff-v1.1.md), [연속성 매트릭스 8축](references/continuity-matrix-v1.0.md), [스틸 판독 10체크](references/motion-handoff-v1.1.md#스틸-판독-10체크-i2v-전에-후보를-거르는-룰), [디렉터 워크플로 DW01–DW10](references/director-workflows-v1.0.md)
 
+## 인물·패션 프롬프트의 기본 연출
+
+핵심 C01~C10에는 모두 영어 실행문과 입력 조건이 있습니다([핵심 제작 평가 실행문](references/core-production-prompts-v1.0.md)). 새 인물·패션·광고 장면은 표정·시선·광원과 옷의 핏·소재·겹침을 지정해 설계하고, 레퍼런스(사용자 자료·Pinterest·Cosmos)에서 실제로 본 요소를 촬영 지시로 옮깁니다([에디토리얼 제작 평가](references/editorial-production-v1.0.md)). 전신 착장의 핏은 ED02로 봅니다.
+
 ## 제작 평가에 선택할 수 있는 심화 항목
 
-패키지 1.5.0에는 [디렉터 워크플로 10항목](references/director-workflows-v1.0.md), [영상 편집·합성 8항목](references/production-workflows-v1.0.md), [인체·매체·참조 12항목](references/advanced-production-tests-v1.0.md), [한국적 요소 T2I 6항목](references/korean-t2i-tests-v1.1.md), [모션 핸드오프 12항목](references/motion-handoff-v1.1.md)이 있습니다. 실제 제작 시험의 조건을 구체화한 선택 라이브러리이며 모델별 입력·변경/보존 대상·관찰 지점을 정해 다시 사용할 수 있습니다.
+패키지 1.6.0에는 [핵심 실행문 C01~C10](references/core-production-prompts-v1.0.md), [에디토리얼 ED02](references/editorial-production-v1.0.md), [디렉터 워크플로 10항목](references/director-workflows-v1.0.md), [영상 편집·합성 8항목](references/production-workflows-v1.0.md), [인체·매체·참조 12항목](references/advanced-production-tests-v1.0.md), [한국적 요소 T2I 6항목](references/korean-t2i-tests-v1.1.md), [모션 핸드오프 12항목](references/motion-handoff-v1.1.md)이 있습니다. 실제 제작 시험의 조건을 구체화한 선택 라이브러리이며 모델별 입력·변경/보존 대상·관찰 지점을 정해 다시 사용할 수 있습니다.
 
 시작·끝 프레임(FLF2V)용 엔드 프레임, 숏/리버스숏 대화 커버리지, 콘티·3D 블록아웃→키프레임, 3×3 스토리보드 그리드, 세로 9:16 안전 영역, 흉터·가르마 같은 비대칭 특징과 거울 반전, 크로마·투명 누끼 소스, 12제약 장문 프롬프트, 시드 재현을 새로 다룹니다. 복잡한 동작 6종, 매체 변경·표정 시트·큰 원근·소품 전달·역할 분리·액체 인서트, 한국 공예·회화·생활상·고난도 한글 타이포·사극 복식, I2V 적합성도 그대로 있습니다. 기존 핵심이나 고정 팩과 겹치면 재사용하고 전량 실행을 기본으로 삼지 않습니다. 고정 벤치마크는 v1.2·58문항입니다(v1.1 대비 T14 한 문항만 변경).
 
@@ -38,7 +42,8 @@
 ```text
 https://github.com/openerai/image-model-eval
 이 저장소의 최신 SKILL.md와 필요한 참고 문서를 확인하고 이미지 모델 평가에 사용해줘.
-인물·편집 중심으로 빠른 비교 계획만 작성해줘.
+얼굴 클로즈업, 전신 착장, 재킷 교체를 중심으로 빠른 비교 계획만 작성해줘.
+첨부 레퍼런스의 표정·옷 핏·조명을 읽고 실행용 영어 프롬프트를 만들어줘.
 ```
 
 ```text
@@ -78,6 +83,8 @@ T27, T28, I13, R08을 선택하고 영어로 실행할 때의 입력·반복·�
 |---|---|
 | [SKILL.md](SKILL.md) | 모드 선택·평가 절차·기준 저장소 |
 | [핵심 테스트](references/test-library.md) | 핵심 10개(씬 템플릿)와 목적별 진입점 |
+| [핵심 제작 평가 실행문 v1.0](references/core-production-prompts-v1.0.md) | C01~C10·C07-AB 영어 실행문, 입력 순서, 누적 수정과 연속 스틸 |
+| [에디토리얼 제작 평가 v1.0](references/editorial-production-v1.0.md) | 레퍼런스→촬영 지시, 얼굴·스타일링 판별, ED02 전신 착장 |
 | [디렉터 워크플로 v1.0](references/director-workflows-v1.0.md) | DW01–DW10 엔드 프레임·커버리지·콘티·그리드·세로·컨티뉴이티·합성 소스·장문·재현성 |
 | [모션 핸드오프 v1.1](references/motion-handoff-v1.1.md) | M01–M13(M12 폐지)·스틸 판독 10체크·I2V 지표 |
 | [연속성 매트릭스 v1.0](references/continuity-matrix-v1.0.md) | 아이라인·180도·소품 상태 등 8축 |
@@ -98,7 +105,7 @@ T27, T28, I13, R08을 선택하고 영어로 실행할 때의 입력·반복·�
 | [집계 스크립트](scripts/score.py) | v2: 검증·원자 환산·10체크·계열별 채택률·R08 시퀀스·통화 분리 원가·판정 일치율·천장 문항 |
 | [스크립트 테스트](scripts/test_score.py) | `python scripts/test_score.py` (21개) |
 | [변경 기록](CHANGELOG.md) | 패키지 버전별 변경 |
-| [감사 보고서](AUDIT.md) | v1.4.1의 중복·오류·결손 검토와 v1.5.0 근거 |
+| [감사 보고서](AUDIT.md) | v1.4.1의 중복·오류·결손 검토와 v1.5.0 근거, 1.6.0 통합 판단 |
 
 `archive/`에는 보존 원본 v1.0, 이전 실행 팩 v1.1, 모션 핸드오프 v1.0, 한국적 요소 v1.0, v1.4.0 감사 보고서가 있습니다. 이전 결과 재현용이며 새 실행에 쓰지 않습니다.
 
@@ -110,7 +117,7 @@ SKILL.md와 상대 경로의 references·assets·agents 폴더를 함께 읽을 
 
 ## 버전과 범위
 
-패키지 버전은 [VERSION](VERSION), 고정 실행 팩 v1.2·실행 규약 v1.3·채점 v1.3·실패 코드 v1.3, 모션 핸드오프 v1.1, 한국적 요소 v1.1, 디렉터 워크플로·제작 심화·영상 편집·연속성 매트릭스·정책 프로브 v1.0, 보존 원본 v1.0입니다. 집계 스크립트는 표준 라이브러리만 쓰므로 별도 설치가 필요 없고, Windows 한글 콘솔에서도 UTF-8로 출력합니다. 패키지 버전과 벤치마크 버전은 구분합니다. 한국어 안내와 영어 실행 문구를 포함하며, 전체 한국어 시험 문구는 아직 동결하지 않았습니다.
+패키지 버전은 [VERSION](VERSION), 고정 실행 팩 v1.2·실행 규약 v1.3·채점 v1.3·실패 코드 v1.3, 모션 핸드오프 v1.1, 한국적 요소 v1.1, 핵심 실행문·에디토리얼·디렉터 워크플로·제작 심화·영상 편집·연속성 매트릭스·정책 프로브 v1.0, 보존 원본 v1.0입니다. 집계 스크립트는 표준 라이브러리만 쓰므로 별도 설치가 필요 없고, Windows 한글 콘솔에서도 UTF-8로 출력합니다. 패키지 버전과 벤치마크 버전은 구분합니다. 한국어 안내와 영어 실행 문구를 포함하며, 전체 한국어 시험 문구는 아직 동결하지 않았습니다.
 
 이미지 원본/참조가 없는 항목은 준비 계획을 작성합니다. R14(=M11) 영상 연결과 T30/I12 업스케일은 각각의 모델·설정 영향을 받으므로 별도 집계합니다. 실제 생성 API 실행기나 공인 자동 채점기는 포함하지 않습니다.
 
