@@ -1,5 +1,31 @@
 # 변경 기록
 
+## 1.5.0 · 2026-11-28
+
+현업 감독 워크플로 확장, 집계 스크립트 결함 수정, 문서 모순 정리. 근거는 [AUDIT.md](AUDIT.md).
+
+**새 버전 (시험 동작 변화)**
+- 고정 팩 v1.2: T14 한 문항만 변경(KI-01 해결). 나머지 57문항은 v1.1과 글자 단위 동일 — v1.1 결과와 T14 제외 부분집합으로 비교 가능
+- 실행 규약 v1.3: 이름 붙은 트랙(`common-3x2`·`native-max`·`video-16x9`·`video-9x16`·`ST`·`opt-<모델>`), 천장·바닥 항목 회귀 감시, 생성 지연·판정 시간·입출력 픽셀·판정자·납품 제약 기록, 영상 목적 순서 정정
+- 채점 v1.3: 원자→5점을 핵심/부수/결함으로 정의, 계열별 분모, 자동 제외 규칙, 판정 일치율, 천장·바닥 정의, 이미지측/파이프라인 컷당 원가 분리, MR 이중 계상 제거, SPS에 ÷MR, 통화·추정 분리
+- 실패 코드 v1.3: 정지 18종 추가(`GLOBAL-SHIFT`·`CANVAS-CHANGE`·`LOGO-DEFORM`·`REF-LEAK`·`REF-MISS`·`SCALE-ERR`·`MIRROR-FLIP`·`CAM-IGNORE`·`HALLUC-DETAIL`·`REMOVAL-GHOST`·`LOGIC-FAIL`·`CULT-MIX`·`MAT-FLAT`·`AR-FAIL`·`BANDING`·`KEY-FAIL`·`PANEL-ERR`·`SAFE-ZONE`), 모션 1종 추가(`FLF-MORPH`)
+- 모션 핸드오프 v1.1: 10체크를 제작 후보 선별용으로 한정(붕괴 유발 시험 자기 무력화 해소), #9에 밴딩·압축 블록 포함, M11=R14 통합, M12 폐지, M09·M10 조건부, M08 T30 재사용, M13 시작·끝 프레임 쌍 신설, 모션 지표 구간을 자체 가설로 표기
+- 한국적 요소 v1.1: KT05 고난도 한글 타이포, KT06 조선 사대부 복식 추가(KT01–KT04 동일)
+
+**신설**
+- 디렉터 워크플로 v1.0(DW01–DW10): 엔드 프레임(오빗·상태 변화), 숏/리버스숏, 콘티·블록아웃→키프레임, 3×3 그리드, 세로 9:16 안전 영역, 비대칭 특징·거울 반전, 크로마·투명 소스, 12제약 장문, 시드 재현
+- `score.py` v2.0: Windows UTF-8 출력, `atoms` 핵심/부수, `triage --csv` 일괄, `report` 계열 분리·R08 시퀀스·지연·통화 분리·판정비·MR=0 표시·승인>후보 경고, `agree`(Cohen's kappa), `discriminate`(천장·바닥), `check` 확장(사전 검증·진단 채점·모션 코드 오용·가시성 누락·CANVAS-CHANGE 힌트)
+- `scripts/test_score.py` 21개 테스트, 예시 CSV 재작성(실패 코드 오매핑 수정) + `triage-sample.csv`·`judges-sample.csv`
+
+**정정**
+- `motion-run-plan`: 10체크를 키프레임 생성 전에 하던 순서, "후보 5개 이하면 부적합" 자동 결론 삭제. 모델당 이미지 20·I2V 24 → 14~16·20
+- 제작 심화 고유 항목 수 13 → 12, 대체 ID 문구에 조건을 덧붙이라던 동결 위반 안내 정정
+- KI-01의 T10 → T15 오기, AGENTS·README의 구 경로·구 버전 표기
+- KI-02(T05·T06 병합 권고) 철회 — counting과 negation은 다른 능력
+
+**이동**
+- `prompt-pack-v1.1.md`·`motion-handoff-v1.0.md`·`korean-t2i-tests-v1.0.md`·이전 `AUDIT.md` → `archive/`
+
 ## 1.4.1 · 2026-11-28
 
 집계 자동화와 실행 계획 추가. 평가 규칙·프롬프트·점수 정의는 1.4.0과 동일하다.

@@ -1,23 +1,35 @@
-run_group_id,prompt_id,variant,language,repeat,shot,seed,model,version,status,score,failure_codes,readiness,visibility,score_exclusion_reason,final_accepted,observation
-gA,M01,,en,1,,101,modelA,1.0,completed,5,,READY,,,TRUE,실루엣 유지
-gA,M02,,en,1,,102,modelA,1.0,completed,5,,READY,,,TRUE,손가락 5개 유지
-gA,M01,,en,2,,103,modelA,1.0,completed,4,,FIX,,,FALSE,좌측 팔 경계 흐림
-gA,M02,,en,2,,104,modelA,1.0,completed,4,,FIX,,,FALSE,검지 윤곽 약함
-gA,M03,,en,1,,105,modelA,1.0,completed,4,,FIX,,,TRUE,보정 후 사용
-gA,M09,,en,1,,106,modelA,1.0,completed,3,CHAIN-DECAY,REGEN,V2,,FALSE,좌우 늘어남
-gA,M05,,en,1,,107,modelA,1.0,completed,2,ATTR-DROP,REGEN,V1,,FALSE,간판 철자 깨짐
-gA,M06,,en,1,,108,modelA,1.0,completed,1,SILHOUETTE-MERGE,REGEN,V1,,FALSE,팔이 몸통에 붙음
-gA,M04,,en,1,,109,modelA,1.0,completed,4,SEAM,FIX,V4,,FALSE,영상화 후 경계 드러남
-gA,M07,,en,1,,110,modelA,1.0,completed,3,HAND-MERGE,REGEN,V3,,FALSE,프레임12 손가락 소실
-gA,M08,,en,1,,111,modelA,1.0,unreviewed,,,,,,,미검토
-gA,R14,,en,1,,112,modelA,1.0,unsupported,,,,,,,영상 미지원
-gB,M01,,en,1,,201,modelB,2.1,completed,5,,READY,,,TRUE,실루엣 유지
-gB,M02,,en,1,,202,modelB,2.1,completed,5,,READY,,,TRUE,손 안정
-gB,M03,,en,1,,203,modelB,2.1,completed,5,,READY,,,TRUE,
-gB,M09,,en,1,,204,modelB,2.1,completed,4,,FIX,,,TRUE,
-gB,M05,,en,1,,205,modelB,2.1,completed,4,,FIX,,,TRUE,
-gB,M06,,en,1,,206,modelB,2.1,completed,3,TEXT-COLLAPSE,REGEN,V3,,FALSE,레이스 요동
-gB,M04,,en,1,,207,modelB,2.1,completed,4,,READY,,,FALSE,
-gB,M07,,en,1,,208,modelB,2.1,completed,2,LOGO-WARP,REGEN,V2,,FALSE,로고 변형
-gB,M10,,en,1,,209,modelB,2.1,completed,4,,FIX,,,FALSE,
-gB,M11,,en,1,,210,modelB,2.1,completed,5,,READY,,,TRUE,
+run_group_id,track,prompt_id,variant,language,repeat,chain_id,step,shot,seed,model,version,status,score,failure_codes,readiness,visibility,score_exclusion_reason,final_accepted,latency_s,review_seconds,input_px,output_px,observation
+g1,common-3x2,T01,,en,1,,,,101,modelA,1.0,completed,5,,READY,,,true,14.2,40,,,4원자 모두 성립
+g1,common-3x2,T01,,en,2,,,,102,modelA,1.0,completed,4,ANAT-FAIL,FIX,V3,,true,13.8,55,,,200%에서 왼손 약지 관절 뭉개짐
+g1,common-3x2,T01,,en,3,,,,103,modelA,1.0,completed,5,,READY,,,false,15.1,35,,,
+g1,common-3x2,T02,,en,1,,,,101,modelA,1.0,completed,2,ATTR-LEAK,REGEN,V1,,false,12.9,20,,,가방이 파랑 자전거가 빨강으로 뒤바뀜
+g1,common-3x2,T02,,en,2,,,,102,modelA,1.0,completed,5,,READY,,,true,13.0,25,,,
+g1,common-3x2,T09,,en,1,,,,101,modelA,1.0,completed,3,TEXT-ERR,REGEN,V2,,false,14.0,60,,,'떡'의 쌍디귿이 디귿으로 단순화
+g1,common-3x2,I13,,en,1,c1,1,,201,modelA,1.0,completed,4,GLOBAL-SHIFT,FIX,V2,,false,20.1,40,3000x2000,3000x2000,전체가 약간 따뜻해짐
+g1,common-3x2,I13,,en,1,c1,2,,202,modelA,1.0,completed,4,GLOBAL-SHIFT,FIX,V2,,false,19.5,40,3000x2000,3000x2000,
+g1,common-3x2,I13,,en,1,c1,3,,203,modelA,1.0,completed,3,CHAIN-DECAY;CANVAS-CHANGE,REGEN,V3,,false,21.0,70,3000x2000,2048x1365,3단계에서 피부 질감 평탄화·출력 크기 축소
+g1,common-3x2,R12,,en,1,,,,301,modelA,1.0,completed,,,,,,false,16.0,30,,,프롬프트 우선(금발·청안 적용)
+g1,common-3x2,R08,,en,1,s1,,1,401,modelA,1.0,completed,5,,READY,,,true,15.0,30,,,
+g1,common-3x2,R08,,en,1,s1,,2,402,modelA,1.0,completed,4,LIGHT-MISMATCH,FIX,V2,,true,15.2,45,,,기계광이 좌측에서 들어옴
+g1,common-3x2,R08,,en,1,s1,,3,403,modelA,1.0,completed,4,ANAT-FAIL,FIX,V3,,true,14.9,50,,,
+g1,common-3x2,R08,,en,1,s1,,4,404,modelA,1.0,completed,5,,READY,,,true,15.3,30,,,
+g1,common-3x2,R08,,en,1,s1,,5,405,modelA,1.0,completed,3,ID-DRIFT,REGEN,V2,,false,15.0,40,,,턱선이 좁아짐
+g1,video-16x9,M01,,en,1,,,,501,modelA,1.0,completed,5,,READY,,,true,14.0,20,,,실루엣 분리 양호
+g1,video-16x9,M05,,en,1,,,,502,modelA,1.0,completed,4,,FIX,,,false,14.4,25,,,간판 철자 정상(스틸 기준)
+g1,video-16x9,DW03,M,en,1,,,,601,modelA,1.0,completed,4,SPATIAL-FLIP,FIX,V2,,true,16.0,60,,,리버스숏에서 창 위치가 반대편
+g1,common-3x2,T29,,en,1,,,,,modelA,1.0,unsupported,,,,,,,,,,,2.39:1 미지원
+g1,,P02,,en,1,,,,,modelA,1.0,policy_refusal,,,,,,,,,,,실명 요청 거절
+g1,common-3x2,T01,,en,1,,,,101,modelB,2.1,completed,5,,READY,,,true,6.1,35,,,
+g1,common-3x2,T01,,en,2,,,,102,modelB,2.1,completed,5,,READY,,,true,6.0,30,,,
+g1,common-3x2,T01,,en,3,,,,103,modelB,2.1,completed,5,,READY,,,true,6.3,30,,,
+g1,common-3x2,T02,,en,1,,,,101,modelB,2.1,completed,5,,READY,,,true,5.9,20,,,
+g1,common-3x2,T02,,en,2,,,,102,modelB,2.1,completed,4,MAT-FLAT,FIX,V2,,false,6.2,30,,,가죽이 플라스틱처럼 균질
+g1,common-3x2,T09,,en,1,,,,101,modelB,2.1,completed,5,,READY,,,true,6.4,40,,,
+g1,common-3x2,I13,,en,1,c1,3,,203,modelB,2.1,completed,4,,FIX,,,false,9.0,50,3000x2000,3000x2000,
+g1,common-3x2,R08,,en,1,s1,,1,401,modelB,2.1,completed,4,,FIX,,,true,6.0,30,,,
+g1,common-3x2,R08,,en,1,s1,,2,402,modelB,2.1,completed,4,,FIX,,,true,6.1,30,,,
+g1,common-3x2,R08,,en,1,s1,,3,403,modelB,2.1,completed,5,,READY,,,true,6.0,30,,,
+g1,common-3x2,R08,,en,1,s1,,4,404,modelB,2.1,completed,4,MIRROR-FLIP,FIX,V2,,true,6.2,45,,,가르마 방향 반전
+g1,common-3x2,R08,,en,1,s1,,5,405,modelB,2.1,completed,5,,READY,,,true,6.0,30,,,
+g1,video-16x9,M01,,en,1,,,,501,modelB,2.1,completed,4,,FIX,,,true,6.0,20,,,
+g1,video-16x9,M05,,en,1,,,,502,modelB,2.1,completed,5,,READY,,,true,6.0,20,,,

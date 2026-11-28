@@ -1,0 +1,6 @@
+cut_id,model,silhouette,hands,face_angle,depth_planes,headroom,no_text,detail_density,asymmetry,no_baked_grain,pose_unambiguous
+A-k01,modelA,1,1,1,1,1,1,1,1,1,1
+A-k02,modelA,1,0,1,1,1,1,0,1,1,1
+A-k03,modelA,1,1,1,1,1,1,1,1,0,1
+B-k01,modelB,1,1,1,0,1,0,1,0,1,1
+B-k02,modelB,0,0,1,0,1,1,0,0,1,1

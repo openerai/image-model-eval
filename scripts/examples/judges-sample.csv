@@ -1,0 +1,11 @@
+run_group_id,prompt_id,model,repeat,judge,score,readiness
+g1,T01,modelA,1,J1,5,READY
+g1,T01,modelA,1,J2,5,READY
+g1,T01,modelA,2,J1,4,FIX
+g1,T01,modelA,2,J2,5,READY
+g1,T02,modelA,1,J1,2,REGEN
+g1,T02,modelA,1,J2,2,REGEN
+g1,T02,modelA,2,J1,5,READY
+g1,T02,modelA,2,J2,4,FIX
+g1,T09,modelA,1,J1,3,REGEN
+g1,T09,modelA,1,J2,3,REGEN
