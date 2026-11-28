@@ -1,5 +1,9 @@
-ledger_id,run_group_id,output_or_request_id,category,amount,currency,actual_or_estimate,retouch_minutes,note
-L001,gA,img-001..010,generation,2.10,USD,actual,0,모델A 생성 10장
-L002,gA,M01-retouch,retouch,20.00,USD,actual,40,모델A 수정 40분
-L003,gB,img-001..010,generation,0.34,USD,actual,0,모델B 생성 10장
-L004,gB,M01-retouch,retouch,15.00,USD,actual,30,모델B 수정 30분
+ledger_id,run_group_id,model,output_or_request_id,category,amount,currency,actual_or_estimate,retouch_minutes,note
+L001,g1,modelA,img-batch-A,generation,4.20,USD,actual,0,모델A 이미지 20장(실패 재시도 포함)
+L002,g1,modelA,retouch-A,retouch,,USD,actual,30,금액 미기재 → --retouch-rate로 환산
+L003,g1,modelA,i2v-A,video,6.00,USD,actual,0,I2V 6요청(실패분 포함)
+L004,g1,modelB,img-batch-B,generation,0.40,USD,actual,0,모델B 이미지 20장
+L005,g1,modelB,retouch-B,retouch,7.50,USD,actual,15,금액 기재 → 그대로 사용
+L006,g1,modelB,i2v-B,video,6.00,USD,actual,0,I2V 6요청
+L007,g1,modelB,upscale-B,upscale,1200,credits,actual,0,크레딧은 통화와 합산하지 않음 → 통화 혼재 표시
+L008,g1,modelA,quote-A,generation,10.00,USD,estimate,0,추정 견적은 합계에 넣지 않음
