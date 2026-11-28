@@ -1,0 +1,5 @@
+ledger_id,run_group_id,output_or_request_id,category,amount,currency,actual_or_estimate,retouch_minutes,note
+L001,gA,img-001..010,generation,2.10,USD,actual,0,모델A 생성 10장
+L002,gA,M01-retouch,retouch,20.00,USD,actual,40,모델A 수정 40분
+L003,gB,img-001..010,generation,0.34,USD,actual,0,모델B 생성 10장
+L004,gB,M01-retouch,retouch,15.00,USD,actual,30,모델B 수정 30분

@@ -1,0 +1,23 @@
+run_group_id,prompt_id,variant,language,repeat,shot,seed,model,version,status,score,failure_codes,readiness,visibility,score_exclusion_reason,final_accepted,observation
+gA,M01,,en,1,,101,modelA,1.0,completed,5,,READY,,,TRUE,실루엣 유지
+gA,M02,,en,1,,102,modelA,1.0,completed,5,,READY,,,TRUE,손가락 5개 유지
+gA,M01,,en,2,,103,modelA,1.0,completed,4,,FIX,,,FALSE,좌측 팔 경계 흐림
+gA,M02,,en,2,,104,modelA,1.0,completed,4,,FIX,,,FALSE,검지 윤곽 약함
+gA,M03,,en,1,,105,modelA,1.0,completed,4,,FIX,,,TRUE,보정 후 사용
+gA,M09,,en,1,,106,modelA,1.0,completed,3,CHAIN-DECAY,REGEN,V2,,FALSE,좌우 늘어남
+gA,M05,,en,1,,107,modelA,1.0,completed,2,ATTR-DROP,REGEN,V1,,FALSE,간판 철자 깨짐
+gA,M06,,en,1,,108,modelA,1.0,completed,1,SILHOUETTE-MERGE,REGEN,V1,,FALSE,팔이 몸통에 붙음
+gA,M04,,en,1,,109,modelA,1.0,completed,4,SEAM,FIX,V4,,FALSE,영상화 후 경계 드러남
+gA,M07,,en,1,,110,modelA,1.0,completed,3,HAND-MERGE,REGEN,V3,,FALSE,프레임12 손가락 소실
+gA,M08,,en,1,,111,modelA,1.0,unreviewed,,,,,,,미검토
+gA,R14,,en,1,,112,modelA,1.0,unsupported,,,,,,,영상 미지원
+gB,M01,,en,1,,201,modelB,2.1,completed,5,,READY,,,TRUE,실루엣 유지
+gB,M02,,en,1,,202,modelB,2.1,completed,5,,READY,,,TRUE,손 안정
+gB,M03,,en,1,,203,modelB,2.1,completed,5,,READY,,,TRUE,
+gB,M09,,en,1,,204,modelB,2.1,completed,4,,FIX,,,TRUE,
+gB,M05,,en,1,,205,modelB,2.1,completed,4,,FIX,,,TRUE,
+gB,M06,,en,1,,206,modelB,2.1,completed,3,TEXT-COLLAPSE,REGEN,V3,,FALSE,레이스 요동
+gB,M04,,en,1,,207,modelB,2.1,completed,4,,READY,,,FALSE,
+gB,M07,,en,1,,208,modelB,2.1,completed,2,LOGO-WARP,REGEN,V2,,FALSE,로고 변형
+gB,M10,,en,1,,209,modelB,2.1,completed,4,,FIX,,,FALSE,
+gB,M11,,en,1,,210,modelB,2.1,completed,5,,READY,,,TRUE,
