@@ -23,6 +23,8 @@ run_group_id | track | prompt_id | variant | language | repeat | chain_id | step
 - 2인 판정이면 판정자마다 한 행(judge만 다름). 집계는 합의 결과 행으로 하고 `score.py agree`로 일치율을 보고한다.
 - 검증: `python scripts/score.py check --runs runs.csv --strict`. 열 이름은 이 양식과 같아야 한다.
 - 시퀀스 단위 행에는 자식 샷 ID와 통과 수를 연결하고 샷 분모와 합산하지 않는다.
+- 코어 팩 v1.0의 N08 샷은 같은 `chain_id`와 `shot=1..5`로 연결한다. 씬 채택은 실제 시퀀스를 검토해 별도로 기록한다.
+- G2 수율은 `track=yield-v1.0`의 별도 CSV·원장에 기록한다. 후보마다 합의 행 한 개를 작성하고 `score`는 비운다. [수율 분모와 재시도 기록](../references/test-library.md#g2--수율)
 
 ## 비용 원장
 ```text

@@ -89,6 +89,9 @@ class ExclusionTest(unittest.TestCase):
         self.assertEqual(score.family("DW03"), "library")
         self.assertEqual(score.family("KT05"), "library")
         self.assertEqual(score.family("P01"), "policy")
+        self.assertEqual(score.family("G1"), "policy")
+        self.assertEqual(score.family("N01"), "core")
+        self.assertEqual(score.family("N10"), "core")
 
 
 class CheckTest(unittest.TestCase):
@@ -105,6 +108,22 @@ class CheckTest(unittest.TestCase):
                           "I13,m,completed,c1,3,1,5,READY\n")
             code, out = run(["check", "--runs", p])
             self.assertNotIn("중복 키", out)
+
+    def test_core_shots_and_unscored_yield(self):
+        header = "prompt_id,model,status,track,chain_id,shot,score,final_accepted\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            ok = write_csv(tmp, "yield.csv", header +
+                           "N08,m,completed,yield-v1.0,s1,1,,true\n")
+            code, out = run(["check", "--runs", ok, "--strict"])
+            self.assertEqual(code, 0, out)
+            bad = write_csv(tmp, "bad.csv", header +
+                            "N08,m,completed,core-v1.0,,6,4,\n"
+                            "N03,m,execution_error,yield-v1.0,,,,true\n")
+            code, out = run(["check", "--runs", bad, "--strict"])
+            self.assertEqual(code, 1)
+            self.assertIn("N08 shot 오류", out)
+            self.assertIn("chain_id가 비어 있음", out)
+            self.assertIn("수율 승인", out)
 
     def test_detects_bad_values(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -190,6 +209,30 @@ class ReportTest(unittest.TestCase):
         runs2 = "prompt_id,model,status,chain_id,shot,score\n" + "".join(
             f"R08,m,completed,s1,{i},{s}\n" for i, s in enumerate([5, 3, 3, 4], 1))
         self.assertTrue(self.build(runs2)["sequences"][0]["verdict"].startswith("불완전"))
+
+    def test_core_sequence_and_yield_have_separate_denominators(self):
+        header = ("prompt_id,model,status,track,chain_id,shot,score,readiness,final_accepted\n")
+        core = "".join(f"N08,m,completed,core-v1.0,s1,{i},5,READY,\n" for i in range(1, 6))
+        legacy = "R08,m,completed,common-3x2,s1,1,4,FIX,\n"
+        rep = self.build(header + core + legacy)
+        per_prompt = {q["prompt_id"]: q for q in rep["sequences"]}
+        self.assertEqual(per_prompt["N08"]["verdict"], "씬 연속성 별도 판정")
+        self.assertEqual(per_prompt["R08"]["judged_shots"], 1)
+        self.assertEqual(rep["models"]["m"]["families"]["core"]["n"], 5)
+        self.assertEqual(rep["models"]["m"]["families"]["bench"]["n"], 1)
+        self.assertIn("N08 시퀀스", score.render_md(rep))
+        self.assertIn("R08 시퀀스", score.render_md(rep))
+
+        yield_rows = ("N01,m,completed,yield-v1.0,,,,,true\n"
+                      "N08,m,completed,yield-v1.0,s1,1,,,true\n"
+                      "N03,m,execution_error,yield-v1.0,,,,,true\n"
+                      "G1,m,completed,,,,,,true\n")
+        yield_report = self.build(header + yield_rows, planned=70)
+        report = yield_report["models"]["m"]
+        self.assertEqual(report["accepted"], 2)
+        self.assertAlmostEqual(report["adoption_rate"], 2 / 70)
+        self.assertEqual(report["families"], {})
+        self.assertEqual(yield_report["sequences"], [])
 
     def test_sample_report_renders_utf8(self):
         code, out = run(["report", "--runs", os.path.join(EX, "runs-sample.csv"),
