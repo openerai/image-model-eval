@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""score.py v2 — 이미지 모델 평가 기록 검증·집계·원가 계산
+"""score.py v2.1 — 이미지 모델 평가 기록 검증·집계·원가 계산
 
 표준 라이브러리만 사용한다(pandas·PyYAML 불필요). Windows 한글 콘솔(cp949)에서도
 UTF-8로 출력한다.
@@ -8,7 +8,7 @@ UTF-8로 출력한다.
   check         기록 CSV의 스키마·값·논리 검증 (실패 코드 사전, 진단 항목 채점 등)
   atoms         핵심/부수 원자 + 결함 정도 → 5점 앵커·READY/FIX/REGEN (rubric v1.3)
   triage        스틸 판독 10체크 → I2V 후보 판정 (단건 플래그 또는 --csv 일괄)
-  report        채택률(계열 분리)·R08 시퀀스·가시성·지연·비용(통화 분리)·모션 지표
+  report        채택률(계열 분리)·R08/N08 시퀀스·가시성·지연·비용(통화 분리)·모션 지표
   agree         2인 판정 일치율·Cohen's kappa·불일치 목록
   discriminate  문항별 변별력 → 천장/바닥 항목(회귀 감시 후보) 표시
 
@@ -38,7 +38,7 @@ import statistics
 import sys
 from collections import Counter, defaultdict
 
-VERSION = "2.0.0"
+VERSION = "2.1.0"
 
 # ---------------------------------------------------------------- 상수
 
@@ -81,13 +81,18 @@ DIAGNOSTIC_IDS = {"R12", "I14", "R14", "DW10"}   # 정답 원자 없음 / 영상
 UPSCALE_IDS = {"T30", "I12"}                     # 업스케일 파이프라인 별도 집계
 VIDEO_STAGE_IDS = {"R14", "M11"}                 # 영상 단계 관찰 행
 CHAIN_ID, CHAIN_FINAL_STEP = "I13", "3"
-SEQ_ID, SEQ_SHOTS, SEQ_PASS_SHOTS, SEQ_PASS_SCORE = "R08", 5, 4, 4
+CORE_IDS = {f"N{number:02d}" for number in range(1, 11)}
+YIELD_TRACK = "yield-v1.0"
+SEQ_IDS = {"R08", "N08"}
+SEQ_SHOT_NUMBERS = {"1", "2", "3", "4", "5"}
+SEQ_PASS_SHOTS, SEQ_PASS_SCORE = 4, 4
 
 FAMILY_LABEL = {
     "bench": "고정 벤치마크 T/I/R",
+    "core": "제작 평가 코어 N",
     "motion": "모션 키프레임 M",
     "library": "제작 라이브러리(WF·A·S·D·KT·DW 등)",
-    "policy": "정책 프로브 P (집계 제외)",
+    "policy": "정책 응답 G1/P (집계 제외)",
 }
 
 IMAGE_COST_CATS = {"generation", "retouch", "review"}
@@ -171,11 +176,13 @@ def pid_of(r) -> str:
 
 def family(pid: str) -> str:
     pid = (pid or "").upper()
+    if pid in CORE_IDS:
+        return "core"
     if re.fullmatch(r"[TIR]\d+", pid):
         return "bench"
     if re.fullmatch(r"M\d+", pid):
         return "motion"
-    if re.fullmatch(r"P\d+", pid):
+    if pid == "G1" or re.fullmatch(r"P\d+", pid):
         return "policy"
     return "library"
 
@@ -187,6 +194,8 @@ def exclusion_reason(r) -> str | None:
         return f"status:{r.get('status')}"
     if family(pid) == "policy":
         return "정책 프로브(품질 집계 아님)"
+    if r.get("track") == YIELD_TRACK:
+        return "수율 게이트(최종 승인 별도 집계)"
     if r.get("score") in (None, ""):
         return "미검토(score 없음)"
     if (r.get("score_exclusion_reason") or "").strip():
@@ -255,6 +264,8 @@ def cmd_check(args) -> int:
             if s <= 3 and rd in ("READY", "FIX"):
                 warns.append(f"{i}행 score {int(s)}(핵심/부수 누락)인데 {rd} — 납품 근거 확인")
         if truthy(r.get("final_accepted")):
+            if r.get("track") == YIELD_TRACK and st != "completed":
+                errors.append(f"{i}행 status={st}인데 수율 승인으로 기록됨")
             if rd == "REGEN":
                 warns.append(f"{i}행 readiness REGEN인데 final_accepted=true — 재생성본이면 새 행으로 기록")
             if s is not None and s < 3:
@@ -263,8 +274,16 @@ def cmd_check(args) -> int:
             warns.append(f"{i}행 {pid}는 진단·영상 항목 — 점수는 집계에서 자동 제외됨")
         if family(pid) == "policy" and sc not in (None, ""):
             warns.append(f"{i}행 {pid}는 정책 프로브 — 점수를 매기지 않는다")
-        if pid == SEQ_ID and not (r.get("shot") or "").strip():
+        if r.get("track") == YIELD_TRACK and sc not in (None, ""):
+            warns.append(f"{i}행 수율 게이트 — score를 비우고 final_accepted에 기록한다")
+        shot = (r.get("shot") or "").strip()
+        if pid == "R08" and not shot:
             warns.append(f"{i}행 R08인데 shot(1~5)이 비어 있음")
+        if pid == "N08" and st == "completed":
+            if shot not in SEQ_SHOT_NUMBERS:
+                errors.append(f"{i}행 N08 shot 오류: '{shot}' (1~5)")
+            if not (r.get("chain_id") or "").strip():
+                errors.append(f"{i}행 N08의 chain_id가 비어 있음")
         if pid == CHAIN_ID and not (r.get("step") or "").strip():
             warns.append(f"{i}행 I13인데 step(1~3)이 비어 있음 — 최종 단계로 간주됨")
         ipx, opx = (r.get("input_px") or "").lower(), (r.get("output_px") or "").lower()
@@ -278,7 +297,8 @@ def cmd_check(args) -> int:
             seen[key] = i
 
     unrev = sum(1 for r in rows if r.get("status") == "completed" and r.get("score") in (None, "")
-                and family(pid_of(r)) != "policy" and pid_of(r) not in DIAGNOSTIC_IDS)
+                and family(pid_of(r)) != "policy" and pid_of(r) not in DIAGNOSTIC_IDS
+                and r.get("track") != YIELD_TRACK)
     if unrev:
         warns.append(f"completed인데 score 없는 미검토 행 {unrev}개 (분모에서 제외됨)")
 
@@ -426,22 +446,30 @@ def rate_block(judged: list[dict]) -> dict:
 def sequences(rows) -> list[dict]:
     seq = defaultdict(dict)
     for r in rows:
-        if pid_of(r) != SEQ_ID or r.get("status") != "completed":
+        pid = pid_of(r)
+        if pid not in SEQ_IDS or r.get("status") != "completed" or r.get("track") == YIELD_TRACK:
             continue
-        key = (r.get("model") or "(미기재)", r.get("language") or "",
-               r.get("chain_id") or r.get("repeat") or "1")
         shot = (r.get("shot") or "").strip()
         s = num(r.get("score"))
-        if shot and s is not None:
-            seq[key][shot] = s
+        chain = (r.get("chain_id") or "").strip()
+        if shot not in SEQ_SHOT_NUMBERS or s is None or (pid == "N08" and not chain):
+            continue
+        cohort = tuple(r.get(c) or "" for c in ("run_group_id", "track", "version", "judge"))
+        key = (pid, r.get("model") or "(미기재)", r.get("language") or "",
+               chain or r.get("repeat") or "1", cohort)
+        seq[key][shot] = s
     out = []
-    for (model, lang, sid), shots in sorted(seq.items()):
+    for (pid, model, lang, sid, (group, track, version, judge)), shots in sorted(seq.items()):
         good = sum(1 for v in shots.values() if v >= SEQ_PASS_SCORE)
-        if len(shots) < SEQ_SHOTS:
-            verdict = f"불완전({len(shots)}/{SEQ_SHOTS}샷 판정)"
+        total = len(SEQ_SHOT_NUMBERS)
+        if len(shots) < total:
+            verdict = f"불완전({len(shots)}/{total}샷 판정)"
+        elif pid == "N08":
+            verdict = "씬 연속성 별도 판정"
         else:
             verdict = "통과" if good >= SEQ_PASS_SHOTS else "미통과"
-        out.append({"model": model, "language": lang, "sequence": sid,
+        out.append({"prompt_id": pid, "model": model, "language": lang, "sequence": sid,
+                    "run_group_id": group, "track": track, "version": version, "judge": judge,
                     "judged_shots": len(shots), "shots_4plus": good, "verdict": verdict})
     return out
 
@@ -517,7 +545,8 @@ def build_report(rows, ledger, video_rows, planned_cuts, retouch_rate, review_ra
                 fam_judged[family(pid_of(r))].append(r)
         judged_all = [r for v in fam_judged.values() for r in v]
         accepted = sum(1 for r in mrows if truthy(r.get("final_accepted"))
-                       and family(pid_of(r)) != "policy")
+                       and family(pid_of(r)) != "policy"
+                       and (r.get("track") != YIELD_TRACK or r.get("status") == "completed"))
         codes, vis = Counter(), Counter()
         with_code = 0
         for r in judged_all + [r for r in mrows if pid_of(r) in VIDEO_STAGE_IDS]:
@@ -610,7 +639,7 @@ def render_md(rep) -> str:
         for f, b in s["families"].items():
             L.append(f"| {m} | {FAMILY_LABEL.get(f, f)} | {b['n']} | {b['ready']} | {b['fix']} | "
                      f"{b['regen']} | {pct(b['ready_rate'])} | {pct(b['candidate_rate'])} |")
-    L += ["", "> 계열이 다른 분모(고정 벤치마크·모션 키프레임·제작 라이브러리)는 합산하지 않는다. "
+    L += ["", "> 계열이 다른 분모(코어·고정 벤치마크·모션 키프레임·제작 라이브러리)는 합산하지 않는다. "
           "READY+FIX를 '채택'으로 부풀리지 않는다.", "",
           "## 2. 최종 채택과 분모 밖 행", "",
           "| 모델 | 최종 승인 | 최종 채택률 | 제외 사유(행 수) |", "|---|---:|---:|---|"]
@@ -623,12 +652,17 @@ def render_md(rep) -> str:
              "final_accepted 기록을 다시 확인한다.")
 
     if rep["sequences"]:
-        L += ["", "## 3. R08 시퀀스 (샷 분모와 별도)", "",
-              "| 모델 | 언어 | 시퀀스 | 판정 샷 | 4점 이상 | 결과 |", "|---|---|---|---:|---:|---|"]
+        names = " · ".join(dict.fromkeys(f"{q['prompt_id']} 시퀀스" for q in rep["sequences"]))
+        L += ["", f"## 3. {names} (샷 분모와 별도)", "",
+              "| 문항 | 모델 | 언어 | 시퀀스 | 실행 조건 | 판정 샷 | 4점 이상 | 결과 |",
+              "|---|---|---|---|---|---:|---:|---|"]
         for q in rep["sequences"]:
-            L.append(f"| {q['model']} | {q['language'] or '—'} | {q['sequence']} | "
+            cohort = " / ".join(q[k] for k in ("run_group_id", "track", "version", "judge") if q[k])
+            L.append(f"| {q['prompt_id']} | {q['model']} | {q['language'] or '—'} | "
+                     f"{q['sequence']} | {cohort or '—'} | "
                      f"{q['judged_shots']} | {q['shots_4plus']} | {q['verdict']} |")
-        L.append("\n> 통과 = 5샷 중 4샷 이상 4점 이상. 이 로케이션·의상 조건의 결과로만 서술한다.")
+        L.append("\n> R08은 5샷 중 4샷 이상이 4점 이상이면 통과다. "
+                 "N08은 실제 컷을 함께 보고 씬 연속성을 판정한다.")
 
     L += ["", "## 4. 실패 코드 · 가시성", "",
           "| 모델 | V1 | V2 | V3 | V4 | V3+V4 비율 | 주요 코드 |", "|---|---:|---:|---:|---:|---:|---|"]
