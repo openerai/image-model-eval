@@ -92,6 +92,14 @@ class ExclusionTest(unittest.TestCase):
         self.assertEqual(score.family("G1"), "policy")
         self.assertEqual(score.family("N01"), "core")
         self.assertEqual(score.family("N10"), "core")
+        self.assertEqual(score.family("CR01"), "creative")
+        self.assertEqual(score.family("CR38"), "creative")
+        self.assertEqual(score.family("CR39"), "library")
+
+    def test_aesthetic_codes_known(self):
+        for code in ("AES-GENERIC", "AES-CLICHE", "COMP-DEFAULT", "STYLE-SKIN",
+                     "OVERPOLISH", "FACE-SAME"):
+            self.assertIn(code, score.ALL_CODES)
 
 
 class CheckTest(unittest.TestCase):
@@ -262,6 +270,65 @@ class AgreeDiscriminateTest(unittest.TestCase):
                 f"T01,{m},completed,5,READY\n" for m in ("a", "a", "b", "b")))
             code, out = run(["discriminate", "--runs", p])
             self.assertIn("천장", out)
+
+
+class IndexAndAxesTest(unittest.TestCase):
+    """문항 색인이 참고 문서의 모든 ID를 덮고, 축 집계가 색인을 따르는지 확인한다."""
+
+    def setUp(self):
+        self.index = score.load_index(score.DEFAULT_INDEX)
+
+    def test_index_covers_every_defined_id(self):
+        import glob
+        import re
+        ref = os.path.join(HERE, "..", "references")
+        pat = re.compile(r"^(?:#{2,4} |\*\*)((?:T|I|R|N|CR|DW|A|S|D|WF|KT|ED|P|M)\d{1,2})\s*[·:]", re.M)
+        defined = set()
+        for path in glob.glob(os.path.join(ref, "*.md")):
+            with open(path, encoding="utf-8") as f:
+                defined |= set(pat.findall(f.read()))
+        self.assertEqual(defined - set(self.index), set())
+        self.assertEqual(set(self.index) - defined, set())
+
+    def test_index_values(self):
+        clusters = {}
+        for pid, r in self.index.items():
+            self.assertIn(r["primary_axis"], score.AXIS_LABEL, pid)
+            for ax in (r["secondary_axes"] or "").split():
+                self.assertIn(ax, score.AXIS_LABEL, pid)
+                self.assertNotEqual(ax, r["primary_axis"], pid)
+            self.assertTrue(os.path.exists(os.path.join(HERE, "..", r["source"])), pid)
+            for alias in (r["same_prompt_as"] or "").split("+"):
+                if alias:
+                    self.assertIn(alias, self.index, pid)
+            if r["cluster"]:
+                clusters.setdefault(r["cluster"], []).append(r["cluster_lead"] == "yes")
+        for name, leads in clusters.items():
+            self.assertEqual(sum(leads), 1, f"{name} 대표 문항은 하나")
+            self.assertGreaterEqual(len(leads), 2, name)
+
+    def test_axes_groups_by_index(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            runs = write_csv(tmp, "runs.csv",
+                             "prompt_id,model,status,score,readiness,failure_codes,observation\n"
+                             "CR01,m1,completed,,,AES-GENERIC,aes=average; pick=best\n"
+                             "CR01,m1,completed,,,,aes=hero; pick=median\n"
+                             "T08,m1,completed,5,READY,,\n"
+                             "T08,m2,unsupported,,,,\n"
+                             "ZZ99,m1,completed,,,,\n")
+            res = score.axes_table(score.read_csv(runs), self.index)
+            lgt = res["cells"]["LGT"]["m1"]
+            self.assertEqual(lgt["rows"], 2)
+            self.assertEqual(lgt["aes"]["hero"], 1)
+            self.assertEqual(lgt["codes"]["AES-GENERIC"], 1)
+            self.assertNotIn("m2", res["cells"]["TXT"])
+            self.assertEqual(res["unknown"]["ZZ99"], 1)
+            self.assertNotIn("AES", res["cells"])
+            sec = score.axes_table(score.read_csv(runs), self.index, with_secondary=True)
+            self.assertEqual(sec["cells"]["AES"]["m1"]["rows"], 2)
+            code, out = run(["axes", "--runs", runs])
+            self.assertEqual(code, 0)
+            self.assertIn("미측정", out)
 
 
 if __name__ == "__main__":
