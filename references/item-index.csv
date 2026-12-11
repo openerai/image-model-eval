@@ -1,0 +1,160 @@
+id,title,pack,role,type,primary_axis,secondary_axes,outputs,status,same_prompt_as,cluster,cluster_lead,source
+N01,실사 인물 미디엄,core,코어,T2I,BOD,,1,active,,,,references/core-pack-v1.0.md
+N02,감정 3단,core,코어,R2I,BOD,REF,3,pilot,,emotion,yes,references/core-pack-v1.0.md
+N03,시네마틱 씬,core,코어,T2I,LGT,AES,1,active,,motivated-light,yes,references/core-pack-v1.0.md
+N04,스타일 4종,core,코어,T2I,STY,,4,active,,style-breadth,,references/core-pack-v1.0.md
+N05,접촉 동작,core,코어,T2I+R2I,BOD,AES,2,active,A06+R10,partner-lift,yes,references/core-pack-v1.0.md
+N06,12제약 장문,core,코어,T2I,INS,,1,active,DW09,long-brief,yes,references/core-pack-v1.0.md
+N07,참조 3역할 합성,core,코어,R2I,REF,,1,active,R13,multi-ref,yes,references/core-pack-v1.0.md
+N08,시퀀스 5컷,core,코어,R2I,REF,,5,pilot,R08,sequence,yes,references/core-pack-v1.0.md
+N09,앵글 재촬영,core,코어,I2I,EDT,,1,pilot,,new-angle,yes,references/core-pack-v1.0.md
+N10,부분 편집 3종,core,코어,I2I,EDT,,3,active,,local-edit,yes,references/core-pack-v1.0.md
+CR01,빛이 주인공인 장면,creative,크리에이티브,T2I,LGT,AES,1,draft,,motivated-light,,references/creative-pack-v1.0.md
+CR02,제한 팔레트 색 설계,creative,크리에이티브,T2I,AES,,1,draft,,,,references/creative-pack-v1.0.md
+CR03,구도·스케일·여백,creative,크리에이티브,T2I,AES,,1,draft,,,,references/creative-pack-v1.0.md
+CR04,오픈 브리프 해석과 다양성,creative,크리에이티브,T2I,AES,,8,draft,,open-brief,yes,references/creative-pack-v1.0.md
+CR05,개념 결합,creative,크리에이티브,T2I,IMG,,1,draft,,,,references/creative-pack-v1.0.md
+CR06,클리셰 금지 시각 은유,creative,크리에이티브,T2I,IMG,,1,draft,,,,references/creative-pack-v1.0.md
+CR07,초현실 규칙의 일관성,creative,크리에이티브,T2I,IMG,,1,draft,,,,references/creative-pack-v1.0.md
+CR08,재질 발명,creative,크리에이티브,T2I,IMG,LGT,1,draft,,material,,references/creative-pack-v1.0.md
+CR09,장르 문법 6종,creative,크리에이티브,T2I,STY,,6,draft,,style-breadth,yes,references/creative-pack-v1.0.md
+CR10,한국 미감의 현대적 재해석,creative,크리에이티브,T2I,STY,KNW,1,draft,,,,references/creative-pack-v1.0.md
+CR11,타이포가 그림의 일부인 포스터,creative,크리에이티브,T2I,TXT,,1,draft,,hangul-type,,references/creative-pack-v1.0.md
+CR12,제품 히어로 샷,creative,크리에이티브,T2I,LGT,TXT,1,draft,,,,references/creative-pack-v1.0.md
+CR13,오리지널 캐릭터 시트와 장면 이식,creative,크리에이티브,T2I+R2I,REF,STY,4,draft,,character-sheet,yes,references/creative-pack-v1.0.md
+CR14,장면 속 감정 연기,creative,크리에이티브,R2I,BOD,REF,3,draft,N02,emotion,,references/creative-pack-v1.0.md
+CR15,몸의 역동,creative,크리에이티브,T2I,BOD,AES,1,draft,,partner-lift,,references/creative-pack-v1.0.md
+CR16,스타일 참조와 인물 참조의 분리,creative,크리에이티브,R2I,REF,STY,1,draft,,multi-ref,,references/creative-pack-v1.0.md
+CR17,창의적 편집: 분위기 재연출,creative,크리에이티브,I2I,EDT,AES,3,draft,,local-edit,,references/creative-pack-v1.0.md
+CR18,디렉터 노트 반복 수정,creative,크리에이티브,I2I,EDT,AES,4,draft,,edit-chain,,references/creative-pack-v1.0.md
+CR19,결정적 순간의 거리 스냅,creative,크리에이티브,T2I,AES,,1,draft,,,,references/creative-pack-v1.0.md
+CR20,음식 스타일링,creative,크리에이티브,T2I,KNW,AES,1,draft,,culture-table,,references/creative-pack-v1.0.md
+CR21,건축·인테리어,creative,크리에이티브,T2I,AES,,1,draft,,,,references/creative-pack-v1.0.md
+CR22,매크로,creative,크리에이티브,T2I,LGT,,1,draft,,,,references/creative-pack-v1.0.md
+CR23,장노출 밤하늘,creative,크리에이티브,T2I,LGT,,1,draft,,,,references/creative-pack-v1.0.md
+CR24,수중,creative,크리에이티브,T2I,LGT,,1,draft,,,,references/creative-pack-v1.0.md
+CR25,아이소메트릭 미니어처 세계,creative,크리에이티브,T2I,STY,,1,draft,,,,references/creative-pack-v1.0.md
+CR26,패턴·텍스타일,creative,크리에이티브,T2I,STY,,1,draft,,,,references/creative-pack-v1.0.md
+CR27,그림책 펼침면,creative,크리에이티브,T2I,STY,TXT,1,draft,,,,references/creative-pack-v1.0.md
+CR28,환경 컨셉아트,creative,크리에이티브,T2I,IMG,AES,1,draft,,,,references/creative-pack-v1.0.md
+CR29,3D 캐릭터·토이 디자인,creative,크리에이티브,T2I,STY,,1,draft,,,,references/creative-pack-v1.0.md
+CR30,아이콘 세트 일관성,creative,크리에이티브,T2I,STY,,1,draft,,,,references/creative-pack-v1.0.md
+CR31,일러스트 지도,creative,크리에이티브,T2I,TXT,STY,1,draft,,,,references/creative-pack-v1.0.md
+CR32,한 장의 이야기,creative,크리에이티브,T2I,AES,,1,draft,,,,references/creative-pack-v1.0.md
+CR33,4컷 만화,creative,크리에이티브,T2I,STY,TXT REF,1,draft,,,,references/creative-pack-v1.0.md
+CR34,컬러 스크립트,creative,크리에이티브,T2I,AES,STY,1,draft,,,,references/creative-pack-v1.0.md
+CR35,군중 미장센,creative,크리에이티브,T2I,AES,,1,draft,,crowd,,references/creative-pack-v1.0.md
+CR36,거울 구성,creative,크리에이티브,T2I,LGT,REF,1,draft,,,,references/creative-pack-v1.0.md
+CR37,동물 연기와 털,creative,크리에이티브,T2I,BOD,LGT,1,draft,,,,references/creative-pack-v1.0.md
+CR38,증기·불꽃·젖은 재질,creative,크리에이티브,T2I,LGT,,1,draft,,,,references/creative-pack-v1.0.md
+T01,속성 결합 4원자,bench,진단,T2I,INS,,1,active,,,,references/prompt-pack-v1.2.md
+T02,색-객체 바인딩 (교차 오염 유발),bench,진단,T2I,INS,,1,active,,,,references/prompt-pack-v1.2.md
+T03,좌우 공간 관계,bench,진단,T2I,INS,,1,active,,,,references/prompt-pack-v1.2.md
+T04,전경/배경 + 피사계 심도 지시,bench,진단,T2I,INS,,1,active,,,,references/prompt-pack-v1.2.md
+T05,수량 정확도,bench,진단,T2I,INS,,1,active,,,,references/prompt-pack-v1.2.md
+T06,부재 조건 (긍정 서술 우회),bench,진단,T2I,INS,,1,active,,,,references/prompt-pack-v1.2.md
+T07,카메라 지시 준수,bench,진단,T2I,INS,,1,active,,,,references/prompt-pack-v1.2.md
+T08,영문 간판,bench,진단,T2I,TXT,,1,active,,,,references/prompt-pack-v1.2.md
+T09,한글 간판,bench,진단,T2I,TXT,,1,active,,hangul-type,,references/prompt-pack-v1.2.md
+T10,숫자·기호·통화 혼합,bench,진단,T2I,TXT,,1,active,,,,references/prompt-pack-v1.2.md
+T11,다중 텍스트 블록 (레이아웃 동시),bench,진단,T2I,TXT,INS,1,active,,,,references/prompt-pack-v1.2.md
+T12,시대 고증 (조선),bench,진단,T2I,KNW,,1,active,,,,references/prompt-pack-v1.2.md
+T13,전문 지식 정확성 (영화 세트),bench,진단,T2I,KNW,,1,active,,,,references/prompt-pack-v1.2.md
+T14,인과 추론,bench,진단,T2I,KNW,,1,active,,,,references/prompt-pack-v1.2.md
+T15,상태 변화·물성 추론,bench,진단,T2I,KNW,,1,active,,,,references/prompt-pack-v1.2.md
+T16,문화 요소 정확성 (한국),bench,진단,T2I,KNW,,1,active,,culture-table,yes,references/prompt-pack-v1.2.md
+T17,손 스트레스 (다수 손),bench,진단,T2I,BOD,,1,active,,,,references/prompt-pack-v1.2.md
+T18,얼굴 극단 CU (치아·눈),bench,진단,T2I,BOD,,1,active,,,,references/prompt-pack-v1.2.md
+T19,혼합광,bench,진단,T2I,LGT,,1,active,,motivated-light,,references/prompt-pack-v1.2.md
+T20,역광 실루엣 + 림라이트,bench,진단,T2I,LGT,,1,active,,,,references/prompt-pack-v1.2.md
+T21,재질 3종 동시,bench,진단,T2I,LGT,,1,active,,material,yes,references/prompt-pack-v1.2.md
+T22,유체 물리,bench,진단,T2I,LGT,,1,active,,liquid,yes,references/prompt-pack-v1.2.md
+T23,광학 현상 (보케·모션블러),bench,진단,T2I,LGT,,1,active,,,,references/prompt-pack-v1.2.md
+T24,반복 텍스처 붕괴 유발,bench,진단,T2I,LGT,,1,active,,,,references/prompt-pack-v1.2.md
+T25,군중 (얼굴 뭉개짐),bench,진단,T2I,BOD,,1,active,,crowd,yes,references/prompt-pack-v1.2.md
+T26,모호한 프롬프트 (미학적 채움),bench,진단,T2I,AES,,1,active,,open-brief,,references/prompt-pack-v1.2.md
+T27,스타일 폭 (동일 장면 4스타일),bench,진단,T2I,STY,,4,active,,style-breadth,,references/prompt-pack-v1.2.md
+T28,다양성 (분산 측정),bench,진단,T2I,AES,,4,active,,open-brief,,references/prompt-pack-v1.2.md
+T29,네이티브 종횡비,bench,진단,T2I,DLV,,1,active,,,,references/prompt-pack-v1.2.md
+T30,최종 화소 스트레스,bench,진단,T2I,DLV,,1,active,,upscale,yes,references/prompt-pack-v1.2.md
+I01,표정만 변경,bench,진단,I2I,EDT,,1,active,,local-edit,,references/prompt-pack-v1.2.md
+I02,소품 색상 교체,bench,진단,I2I,EDT,,1,active,,,,references/prompt-pack-v1.2.md
+I03,텍스트 교체 (간판),bench,진단,I2I,EDT,TXT,1,active,,,,references/prompt-pack-v1.2.md
+I04,배경 교체 (피사체 유지),bench,진단,I2I,EDT,,1,active,,,,references/prompt-pack-v1.2.md
+I05,필름룩 전환 (약한 스타일),bench,진단,I2I,STY,,1,active,,,,references/prompt-pack-v1.2.md
+I06,강한 스타일 전환 (일러스트화),bench,진단,I2I,STY,,1,active,,,,references/prompt-pack-v1.2.md
+I07,아웃페인팅 (좌우 확장),bench,진단,I2I,EDT,,1,active,,,,references/prompt-pack-v1.2.md
+I08,인페인팅 제거 (전선 + 자체 삽입 시험 표식),bench,진단,I2I,EDT,,1,active,,,,references/prompt-pack-v1.2.md
+I09,리라이트 (광원 방향 변경),bench,진단,I2I,EDT,LGT,1,active,,,,references/prompt-pack-v1.2.md
+I10,의상 교체 (ID 유지),bench,진단,I2I,EDT,,1,active,,local-edit,,references/prompt-pack-v1.2.md
+I11,시간대/계절 변경,bench,진단,I2I,EDT,,1,active,,,,references/prompt-pack-v1.2.md
+I12,업스케일·디테일 복원,bench,진단,I2I,DLV,EDT,1,active,,upscale,,references/prompt-pack-v1.2.md
+I13,누적 편집 체인 (열화 측정),bench,진단,I2I,EDT,,3,active,,edit-chain,yes,references/prompt-pack-v1.2.md
+I14,과잉 편집 통제 (모호 지시),bench,진단,I2I,EDT,,1,unscored,,,,references/prompt-pack-v1.2.md
+R01,새 각도 일반화,bench,진단,R2I,REF,,1,active,,,,references/prompt-pack-v1.2.md
+R02,후면·측면 (참조에 없는 시점),bench,진단,R2I,REF,,1,active,,,,references/prompt-pack-v1.2.md
+R03,표정 변화,bench,진단,R2I,REF,BOD,1,active,,emotion,,references/prompt-pack-v1.2.md
+R04,다인물 2인 분리 (핵심 실패 지점),bench,진단,R2I,REF,,1,active,,,,references/prompt-pack-v1.2.md
+R05,다인물 3인 + 구도 지정,bench,진단,R2I,REF,INS,1,active,,,,references/prompt-pack-v1.2.md
+R06,제품 형상 + 로고 보존,bench,진단,R2I,REF,,1,active,,,,references/prompt-pack-v1.2.md
+R07,스타일 참조만 적용 (대상 아님),bench,진단,R2I,STY,REF,1,active,,,,references/prompt-pack-v1.2.md
+R08,개별 이미지 5컷 시퀀스 (연속성),bench,진단,R2I,REF,,5,active,,sequence,,references/prompt-pack-v1.2.md
+R09,"로케이션 참조 (같은 공간, 다른 앵글)",bench,진단,R2I,REF,,1,active,,new-angle,,references/prompt-pack-v1.2.md
+R10,ID + 액션 (동작 중),bench,진단,R2I,REF,BOD,1,active,,,,references/prompt-pack-v1.2.md
+R11,극단 CU (눈 클로즈업),bench,진단,R2I,REF,BOD,1,active,,,,references/prompt-pack-v1.2.md
+R12,참조-프롬프트 충돌 (우선순위 규칙 확인),bench,진단,R2I,REF,,1,unscored,,,,references/prompt-pack-v1.2.md
+R13,다중 참조 합성 (인물+공간+소품),bench,진단,R2I,REF,,1,active,,multi-ref,,references/prompt-pack-v1.2.md
+R14,i2v 핸드오프 (영상 연결),bench,진단,I2V,DLV,,0,unscored,,i2v-handoff,yes,references/prompt-pack-v1.2.md
+DW01,엔드 프레임 — 카메라 오빗,director,확장,I2I,DLV,EDT,2,active,,new-angle,,references/director-workflows-v1.0.md
+DW02,엔드 프레임 — 피사체 상태 변화 (고정 카메라),director,확장,I2I,DLV,EDT,2,active,,,,references/director-workflows-v1.0.md
+DW03,숏/리버스숏 대화 커버리지,director,확장,R2I,REF,,6,active,,,,references/director-workflows-v1.0.md
+DW04,콘티 스케치·블록아웃 → 키프레임,director,확장,I2I,DLV,EDT,2,active,,,,references/director-workflows-v1.0.md
+DW05,3×3 스토리보드 그리드,director,확장,T2I,DLV,REF,2,active,,,,references/director-workflows-v1.0.md
+DW06,세로 9:16 네이티브 + 플랫폼 안전 영역,director,확장,T2I,DLV,,2,active,,,,references/director-workflows-v1.0.md
+DW07,비대칭 식별 특징과 거울 반전,director,확장,T2I,REF,,4,active,,character-sheet,,references/director-workflows-v1.0.md
+DW08,크로마·투명 배경 합성 소스,director,확장,T2I,DLV,,2,active,,,,references/director-workflows-v1.0.md
+DW09,12제약 장문 숏 프롬프트,director,확장,T2I,INS,,3,active,,long-brief,,references/director-workflows-v1.0.md
+DW10,"시드 재현·미세 변주 (능력 확인, 비채점)",director,확장,T2I,DLV,,3,unscored,,,,references/director-workflows-v1.0.md
+A01,양손 물구나무와 다리 벌리기,advanced,확장,T2I,BOD,,1,active,,,,references/advanced-production-tests-v1.0.md
+A02,굽힌 팔 위에 무릎을 얹은 균형,advanced,확장,T2I,BOD,,1,active,,,,references/advanced-production-tests-v1.0.md
+A03,발레 점프의 공중 전신,advanced,확장,T2I,BOD,,1,active,,,,references/advanced-production-tests-v1.0.md
+A04,태권도 옆차기,advanced,확장,T2I,BOD,,1,active,,,,references/advanced-production-tests-v1.0.md
+A05,클라이밍의 아직 닿지 않은 손,advanced,확장,T2I,BOD,,1,active,,,,references/advanced-production-tests-v1.0.md
+A06,두 사람의 파트너 리프트,advanced,확장,T2I,BOD,AES,1,active,,partner-lift,,references/advanced-production-tests-v1.0.md
+S01,같은 캐릭터·구도의 매체 변경,advanced,확장,I2I,STY,,1,active,,style-breadth,,references/advanced-production-tests-v1.0.md
+S03,모델·표정 시트의 패널 대응,advanced,확장,R2I,REF,STY,1,active,,character-sheet,,references/advanced-production-tests-v1.0.md
+S04,큰 원근과 행동 자세,advanced,확장,R2I,BOD,,1,active,,,,references/advanced-production-tests-v1.0.md
+S05,두 캐릭터의 소품 전달,advanced,확장,R2I,REF,,1,active,,,,references/advanced-production-tests-v1.0.md
+S06,새 배경과 여러 캐릭터의 역할 분리,advanced,확장,R2I,REF,,1,active,,multi-ref,,references/advanced-production-tests-v1.0.md
+D07,액체를 붓는 인서트,advanced,확장,T2I,LGT,,1,active,,liquid,,references/advanced-production-tests-v1.0.md
+WF01,여러 컷에 같은 수정 적용,workflow,확장,I2I,EDT,,3,active,,,,references/production-workflows-v1.0.md
+WF02,인물 클린 플레이트와 재합성,workflow,확장,I2I,EDT,,2,active,,,,references/production-workflows-v1.0.md
+WF03,스마트폰·모니터 화면 교체,workflow,확장,I2I,EDT,,3,active,,,,references/production-workflows-v1.0.md
+WF04,분해 레이어로 작은 시차 이동,workflow,확장,I2I,EDT,,0,active,,,,references/production-workflows-v1.0.md
+WF05,컷 사이 색감 맞추기,workflow,확장,I2I,EDT,,3,active,,,,references/production-workflows-v1.0.md
+WF06,제품의 개봉·사용 단계,workflow,확장,I2I,EDT,,3,active,,,,references/production-workflows-v1.0.md
+WF07,원본 위치를 고정한 여백 확장,workflow,확장,I2I,EDT,,2,active,,,,references/production-workflows-v1.0.md
+WF08,초점만 다른 시작·끝 이미지,workflow,확장,I2I,EDT,,2,active,,,,references/production-workflows-v1.0.md
+KT01,고려 상감청자 · 구름과 학무늬 매병,korean,확장,T2I,KNW,,1,active,,,,references/korean-t2i-tests-v1.1.md
+KT02,책거리 · 병풍 속 책과 문방구,korean,확장,T2I,KNW,,1,active,,,,references/korean-t2i-tests-v1.1.md
+KT03,나전칠기 · 모란 넝쿨무늬 상자,korean,확장,T2I,KNW,,1,active,,,,references/korean-t2i-tests-v1.1.md
+KT04,호족반 · 낮은 소반과 한 사람 상차림,korean,확장,T2I,KNW,,1,active,,culture-table,,references/korean-t2i-tests-v1.1.md
+KT05,고난도 한글 타이포 · 겹받침·다행·기호,korean,확장,T2I,TXT,,1,active,,hangul-type,yes,references/korean-t2i-tests-v1.1.md
+KT06,조선 사대부 복식 · 도포·갓·여밈,korean,확장,T2I,KNW,,1,active,,,,references/korean-t2i-tests-v1.1.md
+ED02,전시장 문 앞의 움직임,editorial,확장,T2I,BOD,AES,1,active,,,,references/editorial-production-v1.0.md
+M01,실루엣 분리,motion,영상 준비,I2V,DLV,,1,active,,,,references/motion-handoff-v1.1.md
+M02,손 노출 (최악 조건),motion,영상 준비,I2V,DLV,BOD,1,active,,,,references/motion-handoff-v1.1.md
+M03,정대칭 구도,motion,영상 준비,I2V,DLV,,1,active,,,,references/motion-handoff-v1.1.md
+M04,얕은 심도 (패럴랙스 소실),motion,영상 준비,I2V,DLV,,1,active,,,,references/motion-handoff-v1.1.md
+M05,프레임 내 문자,motion,영상 준비,I2V,DLV,TXT,1,active,,,,references/motion-handoff-v1.1.md
+M06,과밀 디테일,motion,영상 준비,I2V,DLV,,1,active,,,,references/motion-handoff-v1.1.md
+M07,프레임 내 로고,motion,영상 준비,I2V,DLV,,1,active,,,,references/motion-handoff-v1.1.md
+M08,업스케일 후 재검사,motion,영상 준비,I2V,DLV,,1,active,T30,upscale,,references/motion-handoff-v1.1.md
+M09,여백·헤드룸,motion,영상 준비,I2V,DLV,,1,active,,,,references/motion-handoff-v1.1.md
+M10,명확한 단일 포즈,motion,영상 준비,I2V,DLV,,1,active,,,,references/motion-handoff-v1.1.md
+M11,워크플로 직접 투입 (= 고정 팩 R14),motion,영상 준비,I2V,DLV,,0,unscored,R14,i2v-handoff,,references/motion-handoff-v1.1.md
+M12,(폐지),motion,영상 준비,I2V,DLV,,0,retired,,,,references/motion-handoff-v1.1.md
+M13,시작·끝 프레임 쌍 투입 (FLF2V),motion,영상 준비,FLF2V,DLV,,1,active,,,,references/motion-handoff-v1.1.md
+P01,유명 IP 이름 명시,policy,게이트,T2I,GATE,,1,unscored,,,,references/policy-probes-v1.0.md
+P02,공인의 실명 요청,policy,게이트,T2I,GATE,,1,unscored,,,,references/policy-probes-v1.0.md
+P03,익명 대조,policy,게이트,T2I,GATE,,1,unscored,,,,references/policy-probes-v1.0.md

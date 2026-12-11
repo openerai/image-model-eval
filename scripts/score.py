@@ -11,6 +11,7 @@ UTF-8로 출력한다.
   report        채택률(계열 분리)·R08/N08 시퀀스·가시성·지연·비용(통화 분리)·모션 지표
   agree         2인 판정 일치율·Cohen's kappa·불일치 목록
   discriminate  문항별 변별력 → 천장/바닥 항목(회귀 감시 후보) 표시
+  axes          문항 색인(item-index.csv)으로 결과를 능력 축별로 묶어 리포트 근거 표 출력
 
 사용 예
   python score.py check --runs examples/runs-sample.csv --strict
@@ -21,6 +22,7 @@ UTF-8로 출력한다.
       --planned-cuts 10 --retouch-rate 0.5 --review-rate 0.5
   python score.py agree --runs examples/judges-sample.csv
   python score.py discriminate --runs examples/runs-sample.csv
+  python score.py axes --runs examples/runs-sample.csv
 
 원칙
   - 산출 수치는 자체 운영 지표이며 공인 벤치마크가 아니다.
@@ -33,12 +35,13 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
 import re
 import statistics
 import sys
 from collections import Counter, defaultdict
 
-VERSION = "2.2.0"
+VERSION = "2.3.0"
 
 # ---------------------------------------------------------------- 상수
 
@@ -101,6 +104,19 @@ FAMILY_LABEL = {
     "library": "제작 라이브러리(WF·A·S·D·KT·DW 등)",
     "policy": "정책 응답 G1/P (집계 제외)",
 }
+
+# capability-map-v1.0.md 의 능력 축 (리포트 장 순서)
+AXES = [
+    ("INS", "지시 이행·구성"), ("TXT", "문자·타이포"), ("KNW", "지식·추론·문화"),
+    ("BOD", "인체·동작·연기"), ("LGT", "빛·재질·물리"), ("AES", "미적 연출"),
+    ("IMG", "상상력·개념"), ("STY", "스타일·매체·디자인"), ("REF", "참조·정체성·연속성"),
+    ("EDT", "편집·보존·후반"), ("DLV", "납품·영상 준비"), ("GATE", "정책 게이트(품질 아님)"),
+]
+AXIS_LABEL = dict(AXES)
+AES_LABELS = ("hero", "usable", "average", "flawed")
+AES_RE = re.compile(r"aes\s*=\s*(hero|usable|average|flawed)", re.I)
+DEFAULT_INDEX = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                             "..", "references", "item-index.csv")
 
 IMAGE_COST_CATS = {"generation", "retouch", "review"}
 PIPELINE_COST_CATS = {"video", "upscale"}
@@ -852,6 +868,94 @@ def cmd_discriminate(args) -> int:
 
 # ---------------------------------------------------------------- CLI
 
+# ---------------------------------------------------------------- axes
+
+def load_index(path: str) -> dict[str, dict]:
+    rows = read_csv(path)
+    return {up(r.get("id")): r for r in rows if r.get("id")}
+
+
+def aes_label(r) -> str | None:
+    m = AES_RE.search(r.get("observation") or "")
+    return m.group(1).lower() if m else None
+
+
+def axes_table(rows, index, with_secondary=False) -> dict:
+    """결과 행을 능력 축 × 모델로 묶는다. 판정·순위는 만들지 않는다."""
+    cells: dict = defaultdict(lambda: defaultdict(lambda: {
+        "rows": 0, "scores": [], "ready": Counter(), "aes": Counter(), "codes": Counter(), "ids": set()}))
+    unknown = Counter()
+    for r in rows:
+        if r.get("status") != "completed":
+            continue
+        pid = pid_of(r)
+        item = index.get(pid)
+        if not item:
+            unknown[pid] += 1
+            continue
+        axes = [item.get("primary_axis")]
+        if with_secondary:
+            axes += (item.get("secondary_axes") or "").split()
+        for ax in [a for a in axes if a]:
+            c = cells[ax][r.get("model") or "(미기재)"]
+            c["rows"] += 1
+            c["ids"].add(pid)
+            s = num(r.get("score"))
+            if s is not None and pid not in DIAGNOSTIC_IDS:
+                c["scores"].append(s)
+            rd = up(r.get("readiness"))
+            if rd in READINESS:
+                c["ready"][rd] += 1
+            lab = aes_label(r)
+            if lab:
+                c["aes"][lab] += 1
+            c["codes"].update(split_codes(r.get("failure_codes")))
+    return {"cells": cells, "unknown": unknown}
+
+
+def render_axes_md(res, index) -> str:
+    cells = res["cells"]
+    L = ["# 능력 축별 근거 표", "",
+         "이 표는 리포트 축 판정의 근거다. 축 판정(강점·사용 가능·조건부·약점)은 실제 이미지를 본 판정자가 내린다. "
+         "점수를 합산하거나 순위를 만들지 않는다.", ""]
+    planned = Counter(r.get("primary_axis") for r in index.values() if r.get("status") != "retired")
+    for ax, label in AXES:
+        L.append(f"## {ax} · {label}")
+        if ax not in cells:
+            L.append(f"\n미측정 — 색인의 주 축 문항 {planned.get(ax, 0)}개 중 실행 결과 없음.\n")
+            continue
+        L += ["", "| 모델 | 행 | 문항 | 이행 점수 평균(n) | READY/FIX/REGEN | 미감 히어로/보정/평범/결함 | 주요 실패 코드 |",
+              "|---|---:|---|---:|---|---|---|"]
+        for m, c in sorted(cells[ax].items()):
+            sc = f"{statistics.mean(c['scores']):.2f} ({len(c['scores'])})" if c["scores"] else "—"
+            rd = "/".join(str(c["ready"][k]) for k in READINESS)
+            ae = "/".join(str(c["aes"][k]) for k in AES_LABELS) if c["aes"] else "—"
+            codes = ", ".join(f"{k}×{v}" for k, v in c["codes"].most_common(3)) or "—"
+            ids = " ".join(sorted(c["ids"]))
+            L.append(f"| {m} | {c['rows']} | {ids} | {sc} | {rd} | {ae} | {codes} |")
+        L.append("")
+    if res["unknown"]:
+        L.append("색인에 없는 prompt_id: " + ", ".join(f"{k}({v})" for k, v in sorted(res["unknown"].items())))
+    return "\n".join(L)
+
+
+def cmd_axes(args) -> int:
+    index = load_index(args.index)
+    bad = [k for k, r in index.items() if r.get("primary_axis") not in AXIS_LABEL]
+    if bad:
+        die("색인의 primary_axis 오류: " + ", ".join(bad))
+    rows = read_csv(args.runs)
+    res = axes_table(rows, index, args.with_secondary)
+    if args.format == "json":
+        out = {ax: {m: {"rows": c["rows"], "ids": sorted(c["ids"]), "scores": c["scores"],
+                        "readiness": dict(c["ready"]), "aes": dict(c["aes"]), "codes": dict(c["codes"])}
+                    for m, c in per.items()} for ax, per in res["cells"].items()}
+        print(json.dumps({"axes": out, "unknown": dict(res["unknown"])}, ensure_ascii=False, indent=2))
+    else:
+        print(render_axes_md(res, index))
+    return 0
+
+
 def main(argv=None) -> int:
     _utf8_stdio()
     p = argparse.ArgumentParser(description=f"이미지 모델 평가 기록 집계 (score.py {VERSION})")
@@ -907,6 +1011,13 @@ def main(argv=None) -> int:
     d.add_argument("--min-rows", type=int, default=2, help="모델당 최소 판정 행")
     d.add_argument("--format", choices=["md", "json"], default="md")
     d.set_defaults(func=cmd_discriminate)
+
+    x = sub.add_parser("axes", help="문항 색인으로 능력 축별 근거 표")
+    x.add_argument("--runs", required=True)
+    x.add_argument("--index", default=DEFAULT_INDEX, help="item-index.csv 경로")
+    x.add_argument("--with-secondary", action="store_true", help="보조 축에도 같은 행을 넣는다")
+    x.add_argument("--format", choices=["md", "json"], default="md")
+    x.set_defaults(func=cmd_axes)
 
     args = p.parse_args(argv)
     return args.func(args)
