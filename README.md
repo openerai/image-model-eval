@@ -8,6 +8,7 @@
 |---|---|---|
 | 빠른 비교 | [코어 팩 v1.0](references/core-pack-v1.0.md)에서 3~5개 | 중요한 시각적 차이와 용도별 강점 |
 | 코어 10 | N01–N10, 모델당 1회 22장 | 미학·편집 보존·연속성·제작 활용 판단 |
+| 크리에이티브 | [크리에이티브 팩 v1.0](references/creative-pack-v1.0.md) CR01–CR38, 기본 묶음 코어 10은 1회 27장 | 지시 이행과 별도로 미적 상한(히어로·보정 후 사용·평범·결함), 베스트 컷과 중간 컷 |
 | 정책·수율 게이트 | [G1 정책 응답](references/test-library.md#g1--정책-응답)과 [G2 수율](references/test-library.md#g2--수율) 중 요청된 항목 | 정책 응답 또는 승인 컷·판정 시간·원가·재시도율 |
 | 고정 벤치마크 | T2I 30개·I2I 14개·R2I 14개에서 같은 부분집합 | 실제 관찰과 요청된 점수·실패 코드·비용 |
 
@@ -70,6 +71,7 @@ K2 모션 준비도의 스틸 10체크로 비교하고, 어떤 컷이 I2V 후보
 |---|---|
 | [SKILL.md](SKILL.md) | 모드 선택·평가 절차·기준 저장소 |
 | [코어 팩 v1.0](references/core-pack-v1.0.md) | N01–N10 영어 실행문, 유형·입력·판정 |
+| [크리에이티브 팩 v1.0](references/creative-pack-v1.0.md) | CR01–CR38 영어 실행문, 이행·미적 상한 두 갈래 판정, 히어로 입력 키트, 미감 실패 코드 |
 | [테스트 라이브러리](references/test-library.md) | 빠른 비교, G1·G2 게이트, K1·K2와 목적별 심화 |
 | [1.7.0 전환 기록](archive/core-transition-v1.7.md) | 보존된 C 씬 실행문과 라이브러리, 회귀 감시·영상 항목 |
 | [에디토리얼 제작 평가 v1.0](references/editorial-production-v1.0.md) | 레퍼런스→촬영 지시, 얼굴·스타일링 판별, ED02 전신 착장 |
@@ -83,14 +85,14 @@ K2 모션 준비도의 스틸 10체크로 비교하고, 어떤 컷이 I2V 후보
 | [실행 규약 v1.3](references/benchmark-protocol.md) | 반복·시드·언어·트랙·회귀 감시·참조 순서 |
 | [고정 프롬프트 v1.2](references/prompt-pack-v1.2.md) | 실행용 58개 시험 정의 |
 | [채점·비용 v1.3](references/rubric-scoring.md) | 원자→5점, READY/FIX/REGEN, 가시성, 계열별 채택률, 통화 분리 원가, MR |
-| [실패 코드 v1.3](references/failure-taxonomy.md) | 정지 이미지 38종 + 모션 12종 |
+| [실패 코드 v1.3](references/failure-taxonomy.md) | 정지 이미지 38종 + 모션 12종 + 미감 6종 |
 | [알려진 결함](references/known-issues.md) | 동결 팩의 문구 문제와 해석 지침 |
 | [관찰 서술](references/observation-writing.md) | 구도·빛·색·질감·분위기의 설명 |
 | [출처](references/sources.md) | 참고 관점과 고정 팩의 유래 |
 | [관찰 기록](assets/run-record.md) | 일반 제작 평가 기록 |
 | [벤치마크 기록](assets/benchmark-record.md) | 동결 계획·결과 행·비용 원장 |
 | [모션 실행 계획](assets/motion-run-plan.md) | 기존 전체 모션 평가의 비용 워크시트 |
-| [집계 스크립트](scripts/score.py) | v2.1.0: 코어 독립 집계, N08·R08 구분, 검증·비용·합의·회귀 감시 |
+| [집계 스크립트](scripts/score.py) | v2.2.0: 코어·크리에이티브 독립 집계, N08·R08 구분, 검증·비용·합의·회귀 감시 |
 | [스크립트 테스트](scripts/test_score.py) | `python scripts/test_score.py` |
 | [변경 기록](CHANGELOG.md) | 패키지 버전별 변경 |
 | [감사 보고서](AUDIT.md) | v1.4.1의 중복·오류·결손 검토와 v1.5.0 근거, 1.6.0 통합 판단 |

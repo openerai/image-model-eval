@@ -92,6 +92,14 @@ class ExclusionTest(unittest.TestCase):
         self.assertEqual(score.family("G1"), "policy")
         self.assertEqual(score.family("N01"), "core")
         self.assertEqual(score.family("N10"), "core")
+        self.assertEqual(score.family("CR01"), "creative")
+        self.assertEqual(score.family("CR38"), "creative")
+        self.assertEqual(score.family("CR39"), "library")
+
+    def test_aesthetic_codes_known(self):
+        for code in ("AES-GENERIC", "AES-CLICHE", "COMP-DEFAULT", "STYLE-SKIN",
+                     "OVERPOLISH", "FACE-SAME"):
+            self.assertIn(code, score.ALL_CODES)
 
 
 class CheckTest(unittest.TestCase):

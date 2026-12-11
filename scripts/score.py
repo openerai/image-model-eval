@@ -38,7 +38,7 @@ import statistics
 import sys
 from collections import Counter, defaultdict
 
-VERSION = "2.1.0"
+VERSION = "2.2.0"
 
 # ---------------------------------------------------------------- 상수
 
@@ -74,7 +74,12 @@ MOTION_CODES = {
     "TEXT-COLLAPSE", "LACE-JITTER", "LOGO-WARP", "REF-FRAME-SHIFT",
     "BAKED-GRAIN", "DUPE-FRAME", "MOTION-DRIFT", "FLF-MORPH",
 }
-ALL_CODES = STILL_CODES_V10 | STILL_CODES_V13 | MOTION_CODES
+# failure-taxonomy.md v1.3 추가 · 크리에이티브 팩 v1.0의 미감 코드
+AES_CODES = {
+    "AES-GENERIC", "AES-CLICHE", "COMP-DEFAULT", "STYLE-SKIN", "OVERPOLISH",
+    "FACE-SAME",
+}
+ALL_CODES = STILL_CODES_V10 | STILL_CODES_V13 | MOTION_CODES | AES_CODES
 
 # 집계 규칙 (rubric-scoring.md v1.3)
 DIAGNOSTIC_IDS = {"R12", "I14", "R14", "DW10"}   # 정답 원자 없음 / 영상 / 재현성
@@ -82,6 +87,7 @@ UPSCALE_IDS = {"T30", "I12"}                     # 업스케일 파이프라인 
 VIDEO_STAGE_IDS = {"R14", "M11"}                 # 영상 단계 관찰 행
 CHAIN_ID, CHAIN_FINAL_STEP = "I13", "3"
 CORE_IDS = {f"N{number:02d}" for number in range(1, 11)}
+CREATIVE_IDS = {f"CR{number:02d}" for number in range(1, 39)}
 YIELD_TRACK = "yield-v1.0"
 SEQ_IDS = {"R08", "N08"}
 SEQ_SHOT_NUMBERS = {"1", "2", "3", "4", "5"}
@@ -90,6 +96,7 @@ SEQ_PASS_SHOTS, SEQ_PASS_SCORE = 4, 4
 FAMILY_LABEL = {
     "bench": "고정 벤치마크 T/I/R",
     "core": "제작 평가 코어 N",
+    "creative": "크리에이티브 팩 CR",
     "motion": "모션 키프레임 M",
     "library": "제작 라이브러리(WF·A·S·D·KT·DW 등)",
     "policy": "정책 응답 G1/P (집계 제외)",
@@ -178,6 +185,8 @@ def family(pid: str) -> str:
     pid = (pid or "").upper()
     if pid in CORE_IDS:
         return "core"
+    if pid in CREATIVE_IDS:
+        return "creative"
     if re.fullmatch(r"[TIR]\d+", pid):
         return "bench"
     if re.fullmatch(r"M\d+", pid):
