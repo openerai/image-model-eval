@@ -10,4 +10,5 @@
 - 설치된 ChatGPT/Codex 복사본은 자동으로 바뀌지 않는다. GitHub 업로드와 개인 스킬 설치 반영을 각각 확인하고 수행한 범위만 보고한다.
 - API 키·실제 사용자 참조 이미지·결과물을 기본 스킬 패키지에 넣지 않는다. 별도 요청이 있을 때만 결과물 보관 범위를 정한다.
 - `scripts/score.py`를 고치면 `python scripts/test_score.py`를 실행해 통과를 확인한다. 실패 코드를 추가하면 `references/failure-taxonomy.md`와 `score.py`의 상수를 함께 고친다. 예시 CSV는 `score.py check --strict`를 통과해야 한다.
+- 새 시험 ID를 추가하거나 축 배정을 바꾸면 `references/item-index.csv`에 반영하고 [평가 지도](references/capability-map-v1.0.md)의 축별 문항·문항 수를 함께 고친다. `python scripts/test_score.py`가 색인과 참고 문서의 ID 일치를 확인한다.
 - 새 시험을 추가하기 전에 기존 T/I/R·M·WF·A/S/D·KT·DW와의 경계를 확인하고, 문서 끝 대조표에 '다른 점'을 적는다. 겹치면 새 ID 대신 기존 ID의 트랙·변형으로 처리한다.

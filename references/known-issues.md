@@ -21,6 +21,12 @@
 | KI-08 | 신규 | 기본 화면비 3:2와 영상 납품의 불일치 |
 | KI-09 | 신규 | 일부 문항의 영상 목적 역방향 |
 
+## 크리에이티브 팩 v1.0 초안 항목
+
+- **CR01–CR38 전체** — 실제 생성으로 시범 실행하지 않은 초안이다. 첫 시범에서 모델이 문구를 잘못 읽는 곳(예: CR07의 우산 방향, CR11의 가림 정도, CR27의 접지 위치)을 이 문서에 KI 번호로 기록하고, 문구를 고치면 크리에이티브 팩 버전을 올린다.
+- **미적 상한 라벨** — 판정자마다 '히어로' 기준이 흔들릴 수 있다. 첫 시범 전에 문항별 기준 이미지 보드를 만들고, 2인 판정의 일치도를 `score.py agree`로 확인한다.
+- **CR04·CR06** — 판정이 해석에 기대는 문항이다. 한 번의 결과로 모델의 취향을 일반화하지 않는다.
+
 ## KI-01 · T14 인과 문구와 채점 기준 불일치 (v1.2에서 해결)
 
 **v1.1 문구**: "A person stepping into a dry doorway during heavy rain, holding a closed wet umbrella; the floor behind them shows a trail of water droplets leading to the door"

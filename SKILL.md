@@ -1,6 +1,6 @@
 ---
 name: image-model-production-eval
-description: 이미지 생성·편집 모델을 실제 결과의 미학과 제작 활용성으로 평가한다. 신모델·플랫폼 비교, 인물·패션·시네마틱·스타일·접촉 동작·참조 합성·연속 컷·앵글 재촬영·부분 편집의 평가 또는 테스트 계획에 사용한다. 기본은 코어 10과 관찰 중심 한국어 서술이다. 요청에 따라 고정 벤치마크, 정책 응답, 실효 수율, 한글 키아트와 모션 준비도를 시험한다. Use to design or review text-to-image, image editing, and reference-to-image evaluation.
+description: 이미지 생성·편집 모델을 실제 결과의 미학과 제작 활용성으로 평가한다. 신모델·플랫폼 비교, 인물·패션·시네마틱·스타일·접촉 동작·참조 합성·연속 컷·앵글 재촬영·부분 편집의 평가 또는 테스트 계획에 사용한다. 기본은 코어 10과 관찰 중심 한국어 서술이다. 요청에 따라 크리에이티브 팩으로 미감·창의성의 최고치를, 고정 벤치마크, 정책 응답, 실효 수율, 한글 키아트와 모션 준비도를 시험하고, 평가 지도의 능력 축 11개로 비교 리포트를 쓴다. Use to design or review text-to-image, image editing, and reference-to-image evaluation.
 ---
 
 # 이미지 모델 실무 평가
